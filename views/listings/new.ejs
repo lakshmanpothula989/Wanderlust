@@ -1,6 +1,6 @@
 <% layout("/layouts/boilerplate.ejs") %>
 <div class="row">
-  <div class="col-8 offset-2">
+  <div class="col-12 col-md-8 offset-md-2">
     <body>
       <br />
       <h2>Creating a new Listing</h2>
@@ -37,8 +37,7 @@
           <label for="image" class="form-label"
             ><b>Upload Listing Image</b></label
           >
-          <input name="listing[image]" type="file" class="form-control" />
-          required
+          <input name="listing[image]" type="file" class="form-control" required />
         </div>
         <div class="row">
           <div class="mb-3 col-md-4">

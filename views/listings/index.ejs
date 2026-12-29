@@ -4,13 +4,13 @@
     <style>
         #filters{
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
+            gap: 2rem;
+            overflow-x: auto;
         }
         .filter{
+            flex: 0 0 auto;
             text-align: center;
-            margin-top: 2rem;
-            margin-right: 2rem;
+            margin-top: 1.5rem;
             opacity: 0.7;
         }
         .filter:hover{
@@ -24,13 +24,12 @@
             display: none;
         }
         .tax-toggle{
-            border:1px solid black;
-            border-radius: 1rem;
-            height : 3.25rem;
-            padding: 1rem;
-            margin-left: 2rem;
-            display: flex;
+            display: inline-flex;
             align-items: center;
+            border: 1px solid black;
+            border-radius: 1rem;
+            padding: 0.75rem 1rem;
+            margin-top: 0.5rem;
         }
     </style>
     
@@ -79,6 +78,9 @@
             <div><i class="fa-solid fa-ship"></i></i></div>
             <p>Boat</p>
         </div>
+        
+    </div>
+
         <div class="tax-toggle">
             <div class="form-check-reverse form-switch">
             <input 
@@ -92,10 +94,9 @@
             </label>
             </div>
         </div>
-        
-    </div>
 
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3">
         <%for(listing of allListings){ %>
         <a href="/listings/<%= listing._id %>" class="listing-link">
         <div class="card col listing-card">
@@ -136,6 +137,3 @@
     })
 
 </script>
-
-
-

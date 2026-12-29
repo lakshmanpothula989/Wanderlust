@@ -15,11 +15,11 @@
   }
   .search-inp{
     border-radius: 20px;
-    padding: 0.5rem 3rem 0.5rem 3rem ;
+    padding: 0.5rem 1rem;
   }
 </style>
 
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+<nav class="navbar navbar-expand-lg bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
     <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
     <button
@@ -36,13 +36,10 @@
         <a class="nav-link" href="/listings">Explore</a>
         
     </div>
-    <div class="navbar-nav ms-auto">
-      <form class="d-flex" role="search">
-        <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations" />
-        <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
-      </form>
-        
-    </div>
+    <form class="d-flex my-2 my-lg-0 mx-lg-auto" role="search">
+      <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations" />
+      <button class="btn search-btn text-nowrap" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+    </form>
 
       <div class="navbar-nav ms-auto">
         <a class="nav-link" href="/listings/new">Airbnb your home</a>
