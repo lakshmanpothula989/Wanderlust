@@ -12,25 +12,26 @@ module.exports.renderNewForm = (req, res) => {
   res.render("listings/new.ejs");
 };
 
-module.exports.createListing = async (req, res) => {
-  let response = await geocodingClient
-    .forwardGeocode({
-      query: req.body.listing.location,
-      limit: 1,
-    })
+// finds coordinates using both location and country
+async function findGeometry({ location, country }) {
+  const response = await geocodingClient
+    .forwardGeocode({ query: `${location}, ${country}`, limit: 1 })
     .send();
+  return response.body.features[0]?.geometry;
+}
 
-  
-  let url = req.file.path;
-  let filename = req.file.filename;
+module.exports.createListing = async (req, res) => {
+  const geometry = await findGeometry(req.body.listing);
+  if (!geometry) {
+    req.flash("error", "Location not found. Please enter a more exact place.");
+    return res.redirect("/listings/new");
+  }
 
   const newListing = new Listing(req.body.listing);
   newListing.owner = req.user._id;
-  newListing.image = { url, filename };
-
-  newListing.geometry = response.body.features[0].geometry;
+  newListing.image = { url: req.file.path, filename: req.file.filename };
+  newListing.geometry = geometry;
   await newListing.save();
-  console.log(newListing);
 
   req.flash("success", "New listing created!");
   res.redirect("/listings");
@@ -72,14 +73,21 @@ module.exports.renderEditFrom = async (req, res) => {
 
 module.exports.updateListing = async (req, res) => {
   let { id } = req.params;
-  let listing = await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+  const listing = await Listing.findById(id);
+  listing.set(req.body.listing);
 
-  if (typeof req.file !== "undefined") {
-    let url = req.file.path;
-    let filename = req.file.filename;
-    listing.image = { url, filename };
-    await listing.save();
+  const geometry = await findGeometry(req.body.listing);
+  if (!geometry) {
+    req.flash("error", "Location not found. Please enter a more exact place.");
+    return res.redirect(`/listings/${id}/edit`);
   }
+  listing.geometry = geometry;
+
+  if (req.file) {
+    listing.image = { url: req.file.path, filename: req.file.filename };
+  }
+
+  await listing.save();
   req.flash("success", "Listing Updated!");
   res.redirect(`/listings/${id}`);
 };
